@@ -1,0 +1,19 @@
+@base <http://example.com/directional-language> .
+@prefix ex: <http://example.com/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.com/directional-language> rdf:type owl:Ontology .
+
+ex:LabelShape
+	a sh:NodeShape ;
+	sh:targetClass ex:Product ;
+	sh:property [
+		sh:path ex:label ;
+		sh:datatype rdf:dirLangString ;
+		sh:minCount 1 ;
+		sh:languageIn ( "en" "ar" ) ;
+		sh:message "Labels must be language-tagged and carry a base direction."@en--ltr ;
+	] .

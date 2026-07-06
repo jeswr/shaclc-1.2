@@ -1,0 +1,16 @@
+BASE <http://example.com/reifier-shape>
+VERSION "1.2"
+
+PREFIX ex: <http://example.com/ns#>
+
+shape ex:PersonShape -> ex:Person {
+	ex:age xsd:integer [1..1] reificationRequired=true reifierShape={
+		ex:author IRI [1..1] .
+		ex:date xsd:date [1..1] .
+	} .
+	ex:name xsd:string [1..*] reifierShape=ex:ProvenanceShape .
+}
+
+shape ex:ProvenanceShape {
+	ex:source IRI [1..*] .
+}
