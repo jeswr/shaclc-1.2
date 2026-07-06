@@ -1,0 +1,10 @@
+BASE <http://example.com/nodekind-list>
+VERSION "1.2"
+
+PREFIX ex: <http://example.com/ns#>
+
+shape ex:ValueShape {
+	nodeKind=[IRI TripleTerm] .
+	ex:p nodeKind=TripleTerm .
+	ex:q nodeKind=[BlankNode IRI Literal TripleTerm] .
+}

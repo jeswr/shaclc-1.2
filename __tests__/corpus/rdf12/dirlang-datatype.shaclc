@@ -1,0 +1,9 @@
+BASE <http://example.com/dirlang-datatype>
+VERSION "1.2"
+
+PREFIX ex: <http://example.com/ns#>
+
+shape ex:CaptionShape -> ex:Media {
+	ex:caption rdf:dirLangString [1..*] .
+	ex:altText datatype=rdf:dirLangString message="مطلوب نص بديل"@ar--rtl .
+}
