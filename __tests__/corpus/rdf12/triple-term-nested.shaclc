@@ -1,0 +1,10 @@
+BASE <http://example.com/triple-term-nested>
+VERSION "1.2"
+
+PREFIX ex: <http://example.com/ns#>
+
+shape ex:AnnotationShape {
+	targetNode=<<( ex:alice a ex:Person )>> .
+	ex:p hasValue=<<( ex:x ex:claims <<( ex:y a ex:Z )>> )>> .
+	ex:q in=[<<( ex:a ex:b "value"@en--rtl )>> ex:c 42] .
+}

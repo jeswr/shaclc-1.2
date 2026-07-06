@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+lib/parser/ShaclcParser.js
+
+# Coverage
+coverage/
+*.lcov
+
+# Logs
+*.log
+npm-debug.log*
+
+# npm pack output
+*.tgz
+
+# Editor/OS
+.DS_Store

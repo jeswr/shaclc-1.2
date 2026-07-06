@@ -1,0 +1,9 @@
+BASE <http://example.com/reified-anon>
+VERSION "1.2"
+
+PREFIX ex: <http://example.com/ns#>
+
+shape ex:StatementShape {
+	targetNode=<< ex:alice ex:knows ex:bob >> .
+	ex:certainty xsd:decimal [1..1] .
+}

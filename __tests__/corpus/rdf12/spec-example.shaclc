@@ -1,0 +1,25 @@
+BASE <http://example.com/ns>
+VERSION "1.2"
+
+PREFIX ex: <http://example.com/ns#>
+
+shape ex:PersonShape -> ex:Person {
+	ex:age xsd:integer [1..1]
+		reificationRequired=true
+		reifierShape={
+			ex:author IRI [1..1] .
+			ex:date xsd:date [1..1] .
+		}
+		message="Age statements must carry provenance."@en--ltr .
+}
+
+shape ex:ReifierNodeShape {
+	targetSubjectsOf=rdf:reifies .
+	rdf:reifies TripleTerm [1..1] .
+}
+
+shape ex:MarriageShape {
+	targetNode=<< ex:alice ex:marriedTo ex:bob ~ ex:m1 >> .
+	rdf:reifies hasValue=<<( ex:alice ex:marriedTo ex:bob )>> .
+	ex:since xsd:date [1..1] .
+}

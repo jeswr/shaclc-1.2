@@ -1,0 +1,20 @@
+@base <http://example.com/reified-anon> .
+@prefix ex: <http://example.com/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.com/reified-anon> rdf:type owl:Ontology .
+
+_:r rdf:reifies <<( ex:alice ex:knows ex:bob )>> .
+
+ex:StatementShape
+	a sh:NodeShape ;
+	sh:targetNode _:r ;
+	sh:property [
+		sh:path ex:certainty ;
+		sh:datatype xsd:decimal ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+	] .

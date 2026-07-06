@@ -1,0 +1,81 @@
+{
+  "name": "shaclc12",
+  "version": "0.1.0",
+  "description": "Reference implementation (parser + writer + CLI) of the SHACL Compact Syntax for RDF 1.2",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "shaclc12": "bin/shaclc12.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build:parser": "jison lib/parser/shaclc12.jison -p slr -m js -o lib/parser/ShaclcParser.js && node -e \"require('fs').appendFileSync('lib/parser/ShaclcParser.js', '\\nmodule.exports=ShaclcParser;\\n')\"",
+    "build:ts": "tsc && node -e \"require('fs').copyFileSync('lib/parser/ShaclcParser.js', 'dist/parser/ShaclcParser.js')\"",
+    "build": "npm run build:parser && npm run build:ts",
+    "lint": "eslint lib/index.ts lib/parser/index.ts lib/writer bin __tests__/*.ts --ext .ts,.js",
+    "pretest": "npm run build",
+    "test": "jest",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeswr/shaclc-1.2.git"
+  },
+  "keywords": [
+    "shacl",
+    "shaclc",
+    "shacl-compact-syntax",
+    "rdf",
+    "rdf12",
+    "rdf-1.2",
+    "triple-term",
+    "reifier",
+    "parser",
+    "writer"
+  ],
+  "author": "Jesse Wright <jesse.wright@chch.ox.ac.uk>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/jeswr/shaclc-1.2/issues"
+  },
+  "homepage": "https://github.com/jeswr/shaclc-1.2#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@jeswr/prefixcc": "^1.2.1",
+    "@rdfjs/types": "^2.0.1",
+    "n3": "^2.1.1",
+    "rdf-string-ttl": "^2.0.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/n3": "^1.26.1",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.52.0",
+    "@typescript-eslint/parser": "^8.52.0",
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "jest": "^30.2.0",
+    "jest-rdf": "^2.0.0",
+    "jison": "^0.4.18",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/__tests__/**/*-test.ts"
+    ],
+    "collectCoverage": false,
+    "verbose": false
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

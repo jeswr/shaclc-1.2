@@ -1,0 +1,60 @@
+@base <http://example.com/ns> .
+@prefix ex: <http://example.com/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.com/ns> rdf:type owl:Ontology .
+
+ex:PersonShape
+	a sh:NodeShape ;
+	sh:targetClass ex:Person ;
+	sh:property [
+		sh:path ex:age ;
+		sh:datatype xsd:integer ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:reificationRequired true ;
+		sh:reifierShape [
+			sh:property [
+				sh:path ex:author ;
+				sh:nodeKind sh:IRI ;
+				sh:minCount 1 ;
+				sh:maxCount 1 ;
+			] ;
+			sh:property [
+				sh:path ex:date ;
+				sh:datatype xsd:date ;
+				sh:minCount 1 ;
+				sh:maxCount 1 ;
+			] ;
+		] ;
+		sh:message "Age statements must carry provenance."@en--ltr ;
+	] .
+
+ex:ReifierNodeShape
+	a sh:NodeShape ;
+	sh:targetSubjectsOf rdf:reifies ;
+	sh:property [
+		sh:path rdf:reifies ;
+		sh:nodeKind sh:TripleTerm ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+	] .
+
+ex:m1 rdf:reifies <<( ex:alice ex:marriedTo ex:bob )>> .
+
+ex:MarriageShape
+	a sh:NodeShape ;
+	sh:targetNode ex:m1 ;
+	sh:property [
+		sh:path rdf:reifies ;
+		sh:hasValue <<( ex:alice ex:marriedTo ex:bob )>> ;
+	] ;
+	sh:property [
+		sh:path ex:since ;
+		sh:datatype xsd:date ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+	] .
