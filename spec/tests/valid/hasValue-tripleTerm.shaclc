@@ -1,0 +1,7 @@
+BASE <http://example.org/hasValue-tripleTerm>
+
+PREFIX ex: <http://example.org/test#>
+
+shape ex:TestShape {
+	ex:statementProperty hasValue=<<( ex:subject ex:predicate ex:object )>> .
+}

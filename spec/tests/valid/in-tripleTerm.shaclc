@@ -1,0 +1,7 @@
+BASE <http://example.org/in-tripleTerm>
+
+PREFIX ex: <http://example.org/test#>
+
+shape ex:TestShape {
+	ex:property in=[ex:Instance1 <<( ex:s ex:p ex:o )>> "string"] .
+}
