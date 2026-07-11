@@ -1,0 +1,8 @@
+BASE <http://example.org/nodeKind-tripleTerm>
+
+PREFIX ex: <http://example.org/test#>
+
+shape ex:TestShape {
+	ex:statementProperty TripleTerm .
+	ex:iriProperty IRI .
+}
